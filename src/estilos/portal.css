@@ -1071,8 +1071,8 @@ button:focus-visible {
    ============================================================================ */
 
 .bq-cabecalho {
-  background: var(--bq-branco);
-  border-bottom: 1px solid var(--bq-borda);
+  background: #FAF7F2; /* Areia Clara */
+  border-bottom: 1px solid #FAF7F2;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -1121,19 +1121,20 @@ button:focus-visible {
   font-weight: 700;
   font-size: 15px;
   white-space: nowrap;
-  color: var(--bq-tinta-media);
+  color: #2B2623; /* Carvão de Lenha */
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .bq-nav a:hover {
-  background: var(--bq-azul-nevoa);
-  color: var(--bq-azul);
+  background-color: #EFECE6; /* Algodão Cru */
+  color: #4A6B53; /* Mandacaru */
 }
 
 .bq-nav a[aria-current='page'] {
-  background: var(--bq-azul-nevoa);
-  color: var(--bq-azul);
+  background-color: #EFECE6; /* Algodão Cru */
+  color: #C85A32; /* Terracota */
 }
+
 
 .bq-icone {
   flex-shrink: 0;

@@ -34,7 +34,7 @@ function Jogos() {
           <p>
             {categoria
               ? categoria.descricao
-              : `${JOGOS.length} jogos educativos gratuitos, construídos pelas turmas de Web1 da UNEB. Clique em um deles para ver a descrição, as competências trabalhadas e quem o criou.`}
+              : `${JOGOS.length} projetos desenvolvidos pelas turmas da disciplina Projeto de Extensão da UNEB. Clique em um projeto para conhecer sua descrição, as competências trabalhadas e os estudantes responsáveis por sua criação.`}
           </p>
         </div>
       </section>

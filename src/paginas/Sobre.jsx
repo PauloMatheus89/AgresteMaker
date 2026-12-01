@@ -17,32 +17,27 @@ function Sobre() {
 
         <section className="bq-bloco">
           <p className="bq-texto">
-            O Brinque e Aprenda é um acervo de jogos educativos digitais voltado
-            a estudantes dos anos finais do Ensino Fundamental 1 (4º e 5º ano) e
-            do Ensino Fundamental 2 (6º ao 9º ano). Todos os jogos são gratuitos
-            e podem ser usados livremente em sala de aula.
+            O <strong>Agreste Maker</strong> é um projeto voltado à cultura maker, que busca desenvolver soluções tecnológicas por meio da aplicação de conhecimentos e
+            recursos das áreas de robótica e impressão 3D. A iniciativa incentiva a criatividade, a experimentação e o desenvolvimento de projetos inovadores,
+            transformando ideias em soluções práticas.
           </p>
           <p className="bq-texto">
-            O projeto é educacional em dois sentidos. Para quem joga, reúne
-            atividades que trabalham competências de matemática, linguagem,
-            raciocínio lógico e consciência ambiental. Para quem constrói, é a
-            entrega prática da disciplina <strong>Web1</strong> do curso de
-            Engenharia de Software da Universidade do Estado da Bahia: a cada
-            semestre, uma nova turma projeta, desenvolve e publica seus jogos
-            aqui, passando por todo o ciclo de um produto real — do levantamento
-            de requisitos ao software no ar.
-          </p>
-          <p className="bq-texto">
-            Por isso o acervo é organizado por turma. Cada jogo guarda o nome de
-            quem o fez e o semestre em que nasceu.
+            O projeto é desenvolvido pelo curso de Engenharia de Software da Universidade do Estado da Bahia (UNEB).
+            A cada semestre, uma nova turma fica responsável por planejar, organizar e desenvolver um projeto,
+            cujas temáticas são fundamentadas nos dois pilares do Agreste Maker: robótica e impressão 3D.
+
+            Por meio dessa experiência, os estudantes têm a oportunidade de desenvolver conhecimentos e habilidades técnicas e interpessoais,
+            despertar o interesse por novas tecnologias e vivenciar tendências tecnológicas atuais.
+            Além disso, o projeto contribui para a formação acadêmica e profissional dos participantes,
+            proporcionando experiências que podem ser relevantes para suas futuras carreiras e iniciativas.
           </p>
         </section>
 
         <section className="bq-bloco">
           <h2>Agradecimentos</h2>
           <p className="bq-texto">
-            A equipe do Brinque e Aprenda manifesta seu sincero agradecimento a
-            todos que contribuíram para a realização e o sucesso do projeto:
+            As equipes do Agreste Maker manifestam seu sincero agradecimento a
+            todos que contribuíram para a realização e o sucesso dos projetos:
             ao docente Peterson Lobato, ao coordenador Ricardo Peres, ao diretor
             Isaac Douglas e aos discentes que participaram ativamente.
           </p>
@@ -50,7 +45,7 @@ function Sobre() {
             Por fim, o projeto agradece à Universidade do Estado da Bahia, por
             meio de seu compromisso com a educação pública, de qualidade e
             socialmente referenciada. O espaço da UNEB foi essencial para que o
-            Brinque e Aprenda se tornasse realidade, reafirmando o papel da
+            Agreste Maker se tornasse realidade, reafirmando o papel da
             universidade como ambiente de formação, inclusão e transformação
             social.
           </p>
