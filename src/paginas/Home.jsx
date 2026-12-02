@@ -8,7 +8,7 @@ import CardJogo from "../componentes/CardJogo";
 import { PROJETOS } from "../dados/projetos";
 
 function Home() {
-  const destaques = PROJETOS.slice(0, 3);
+  const destaques = PROJETOS;
 
   return (
     <Layout>

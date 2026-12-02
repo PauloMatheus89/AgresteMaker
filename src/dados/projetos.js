@@ -34,14 +34,19 @@ export const CATEGORIAS = [
     fundo: "#E3EBE2",
     descricao: "Dispositivos conectados e monitoramento inteligente.",
   },
+  {
+    slug: "educacao",
+    nome: "Educação",
+    cor: "#4A6B53",
+    fundo: "#E3EBE2",
+    descricao: "Projetos voltados ao ensino e à aprendizagem.",
+  },
 ];
 
 export const PROJETOS = [
   {
     slug: "beeduino",
-
     titulo: "BeeDuino",
-
     subtitulo: "Monitoramento inteligente de colmeias",
 
     sinopse:
@@ -69,11 +74,10 @@ export const PROJETOS = [
 
     autores: [],
   },
+
   {
     slug: "tomagoshi-esp32",
-
     titulo: "Tomagoshi ESP32",
-
     subtitulo: "Robô interativo e mascote virtual",
 
     sinopse:
@@ -96,6 +100,94 @@ export const PROJETOS = [
     capa: null,
 
     github: "https://github.com/NanSP/tomagoshi_ESP32",
+
+    autores: [],
+  },
+
+  {
+    slug: "codetables-medieval",
+    titulo: "CodeTables: Medieval",
+    subtitulo: "Aprendendo programação através de jogos",
+
+    sinopse:
+      "Jogo de tabuleiro estratégico que ensina lógica de programação de maneira interativa.",
+
+    descricao:
+      "CodeTables: Medieval é um jogo educativo de tabuleiro que utiliza comandos inspirados na programação por blocos. Os participantes elaboram sequências de instruções para movimentar personagens, superar obstáculos e alcançar objetivos, desenvolvendo raciocínio lógico, pensamento computacional e trabalho em equipe.",
+
+    categorias: ["programacao", "educacao"],
+
+    tecnologias: [
+      "Lógica de programação",
+      "Programação por blocos",
+      "Pensamento computacional",
+      "Design de jogos",
+      "Gamificação",
+    ],
+
+    capa: null,
+
+    github: "https://github.com/neemo-o/codetables-medieval",
+
+    autores: [
+      "Emanuel Gomes Bispo",
+      "Neemias Vasconcelos",
+      "Marco Antonio Bomfim",
+      "Gustavo Ramon Ribeiro",
+    ],
+  },
+
+  {
+    slug: "esplay",
+    titulo: "ESPlay",
+    subtitulo: "Console portátil educacional",
+
+    sinopse:
+      "Console portátil desenvolvido com ESP32 para aprendizagem através de jogos educativos.",
+
+    descricao:
+      "O ESPlay é uma plataforma educacional que integra eletrônica, programação e fabricação digital. A proposta permite que estudantes construam e programem seu próprio console portátil, utilizando jogos educativos para aprender diferentes conteúdos. O projeto também disponibiliza ferramentas para criação de jogos e acompanhamento da aprendizagem pelos professores.",
+
+    categorias: ["eletronica", "programacao", "impressao-3d", "educacao"],
+
+    tecnologias: [
+      "ESP32",
+      "Arduino",
+      "C++",
+      "Display TFT ST7735S",
+      "Impressão 3D",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "TypeScript",
+      "Bun",
+      "Web Serial",
+    ],
+
+    capa: null,
+
+    github: "https://github.com/GustavoHVNMatos/ESPlay",
+
+    autores: [],
+  },
+
+  {
+    slug: "projeto-otto",
+    titulo: "Projeto Otto",
+    subtitulo: "Robótica e cultura maker",
+
+    sinopse: "Projeto de robótica voltado à construção de um protótipo físico.",
+
+    descricao:
+      "Projeto relacionado à robótica e à cultura maker, explorando a construção prática de um protótipo. O repositório disponibiliza registros fotográficos do desenvolvimento do Otto.",
+
+    categorias: ["robotica"],
+
+    tecnologias: ["Robótica", "Prototipagem"],
+
+    capa: null,
+
+    github: "https://github.com/jadson43/projeto_Otto",
 
     autores: [],
   },
