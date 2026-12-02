@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { NavLink, Link, useLocation } from 'react-router-dom';
-import Icone from './Icone';
+import { useEffect, useState } from "react";
+import { NavLink, Link, useLocation } from "react-router-dom";
+import Icone from "./Icone";
 // Versão recortada e comprimida de src/assets/logo.png, do tamanho que o
 // cabeçalho usa. O original de 2172x724 e 455 KB continua lá, para reexportar.
-import logo from '../assets/agreste-logo.png';
+import logo from "../assets/agreste-logo.png";
 
 /**
  * Cabecalho do portal.
@@ -12,9 +12,22 @@ import logo from '../assets/agreste-logo.png';
  * linha. Hoje todos levam a uma pagina que existe.
  */
 const MENU = [
-  { rotulo: 'Início', para: '/', icone: 'inicio', exato: true },
-  { rotulo: 'Trabalhos', para: '/jogos', icone: 'jogos' },
-  { rotulo: 'Conheça o Projeto', para: '/sobre', icone: 'professores' },
+  {
+    rotulo: "Início",
+    para: "/",
+    icone: "inicio",
+    exato: true,
+  },
+  {
+    rotulo: "Projetos",
+    para: "/projetos",
+    icone: "jogos",
+  },
+  {
+    rotulo: "Sobre nós",
+    para: "/sobre",
+    icone: "professores",
+  },
 ];
 
 function Cabecalho() {
@@ -24,14 +37,14 @@ function Cabecalho() {
   const { pathname } = useLocation();
 
   // Fecha ao navegar: sem isso o painel fica aberto por cima da página nova.
-  useEffect(() => setAberto(false), [pathname])
+  useEffect(() => setAberto(false), [pathname]);
 
   // Esc fecha, que é o que todo mundo tenta.
   useEffect(() => {
     if (!aberto) return;
-    const aoTeclar = (e) => e.key === 'Escape' && setAberto(false);
-    window.addEventListener('keydown', aoTeclar);
-    return () => window.removeEventListener('keydown', aoTeclar);
+    const aoTeclar = (e) => e.key === "Escape" && setAberto(false);
+    window.addEventListener("keydown", aoTeclar);
+    return () => window.removeEventListener("keydown", aoTeclar);
   }, [aberto]);
 
   const itens = MENU.map((item) => (
@@ -45,7 +58,12 @@ function Cabecalho() {
     <header className="bq-cabecalho">
       <div className="bq-largura bq-cabecalho-interno">
         <Link to="/" className="bq-marca">
-          <img src={logo} alt="Brinque &amp; Aprenda — página inicial" width="841" height="120" />
+          <img
+            src={logo}
+            alt="Agreste &amp; Maker — página inicial"
+            width="841"
+            height="120"
+          />
         </Link>
 
         {/* Menu de telas largas: fica na própria barra. */}
@@ -57,7 +75,7 @@ function Cabecalho() {
       {/* Menu de celular: painel que desce da barra. Fica fora de
           .bq-cabecalho-interno para ocupar a largura toda. */}
       <nav
-        className={`bq-menu-celular ${aberto ? 'aberto' : ''}`}
+        className={`bq-menu-celular ${aberto ? "aberto" : ""}`}
         id="menu-celular"
         aria-label="Navegação principal"
         hidden={!aberto}

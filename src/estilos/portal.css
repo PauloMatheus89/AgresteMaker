@@ -23,35 +23,44 @@
 /* --- Tokens ---------------------------------------------------------------- */
 
 :root {
-  --bq-papel: #faf9f7;
-  --bq-branco: #ffffff;
-  --bq-tinta: #16214a;
-  --bq-tinta-media: #4b5572;
-  --bq-tinta-clara: #78839a;
-  --bq-borda: #e8e6e1;
+  /* Fundos */
+  --bq-papel: #faf7f2;
+  --bq-branco: #efece6;
 
-  --bq-azul: #5516f5;            /* roxo da logo (#5010ff, um grau mais legivel) */
-  --bq-azul-forte: #3d0bbd;
-  --bq-azul-nevoa: #efe9ff;
+  /* Textos */
+  --bq-tinta: #2b2623;
+  --bq-tinta-media: #554b44;
+  --bq-tinta-clara: #70655c;
 
-  --bq-roxo-escuro: #1f0a52;
-  --bq-laranja: #ffa000;         /* o & da logo */
-  --bq-amarelo: #ffb000;         /* o brilho da logo */
+  /* Bordas */
+  --bq-borda: #ddd6cc;
 
-  --bq-coral: #e1613f;
-  --bq-coral-nevoa: #fdeee9;
-  --bq-musgo: #00a090;           /* o verde de "Aprenda" */
-  --bq-musgo-nevoa: #e3f6f3;
-  --bq-sol: #f2a93b;
+  /* Cores principais */
+  --bq-azul: #c85a32;
+  --bq-azul-forte: #a34323;
+  --bq-azul-nevoa: #f5e4da;
+  --bq-roxo-escuro: #2b2623;
 
-  --bq-sombra: 0 1px 2px rgba(27, 36, 52, 0.05), 0 6px 18px rgba(27, 36, 52, 0.06);
-  --bq-sombra-alta: 0 4px 10px rgba(27, 36, 52, 0.08), 0 18px 40px rgba(27, 36, 52, 0.12);
+  /* Cores complementares */
+  --bq-laranja: #c85a32;
+  --bq-amarelo: #d9a45b;
+  --bq-coral: #c85a32;
+  --bq-coral-nevoa: #f5e4da;
+  --bq-musgo: #4a6b53;
+  --bq-musgo-nevoa: #e3ebe2;
+  --bq-sol: #d9a45b;
+
+  /* Sombras */
+  --bq-sombra:
+    0 1px 2px rgba(43, 38, 35, 0.05), 0 6px 18px rgba(43, 38, 35, 0.06);
+
+  --bq-sombra-alta:
+    0 4px 10px rgba(43, 38, 35, 0.08), 0 18px 40px rgba(43, 38, 35, 0.12);
 
   --bq-raio: 12px;
   --bq-raio-g: 18px;
   --bq-largura: 1120px;
-
-  --bq-fonte: 'Nunito', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --bq-fonte: "Nunito", system-ui, Arial, sans-serif;
 }
 
 /* --- Reset mínimo ---------------------------------------------------------- */
@@ -135,7 +144,7 @@ button:focus-visible {
 
 /* Barrinha colorida que identifica a turma de relance. */
 .bq-turma-titulo::before {
-  content: '';
+  content: "";
   width: 10px;
   height: 26px;
   border-radius: 3px;
@@ -179,7 +188,9 @@ button:focus-visible {
   text-decoration: none;
   color: inherit;
   box-shadow: var(--bq-sombra);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .bq-card:hover {
@@ -327,7 +338,9 @@ button:focus-visible {
   text-decoration: none;
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(225, 97, 63, 0.3);
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
 }
 
 .bq-jogar:hover {
@@ -498,7 +511,11 @@ button:focus-visible {
 .bq-turma-abertura {
   padding: 48px 0 40px;
   border-bottom: 1px solid var(--bq-borda);
-  background: radial-gradient(52rem 20rem at 20% -20%, var(--bq-azul-nevoa), transparent 70%);
+  background: radial-gradient(
+    52rem 20rem at 20% -20%,
+    var(--bq-azul-nevoa),
+    transparent 70%
+  );
 }
 
 .bq-turma-abertura h1 {
@@ -550,7 +567,9 @@ button:focus-visible {
   border-radius: 8px;
   background: transparent;
   cursor: pointer;
-  transition: background-color 0.18s ease, transform 0.18s ease;
+  transition:
+    background-color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .bq-barra-jogo-marca:hover {
@@ -1071,8 +1090,8 @@ button:focus-visible {
    ============================================================================ */
 
 .bq-cabecalho {
-  background: #FAF7F2; /* Areia Clara */
-  border-bottom: 1px solid #FAF7F2;
+  background: #faf7f2; /* Areia Clara */
+  border-bottom: 1px solid #faf7f2;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -1121,20 +1140,21 @@ button:focus-visible {
   font-weight: 700;
   font-size: 15px;
   white-space: nowrap;
-  color: #2B2623; /* Carvão de Lenha */
-  transition: background-color 0.15s ease, color 0.15s ease;
+  color: #2b2623; /* Carvão de Lenha */
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .bq-nav a:hover {
-  background-color: #EFECE6; /* Algodão Cru */
-  color: #4A6B53; /* Mandacaru */
+  background-color: #efece6; /* Algodão Cru */
+  color: #4a6b53; /* Mandacaru */
 }
 
-.bq-nav a[aria-current='page'] {
-  background-color: #EFECE6; /* Algodão Cru */
-  color: #C85A32; /* Terracota */
+.bq-nav a[aria-current="page"] {
+  background-color: #efece6; /* Algodão Cru */
+  color: #c85a32; /* Terracota */
 }
-
 
 .bq-icone {
   flex-shrink: 0;
@@ -1151,7 +1171,7 @@ button:focus-visible {
 }
 
 .bq-sanduiche {
-  display: none;   /* só aparece quando o menu sai da barra */
+  display: none; /* só aparece quando o menu sai da barra */
   align-items: center;
   justify-content: center;
   width: 42px;
@@ -1192,7 +1212,9 @@ button:focus-visible {
   font-weight: 800;
   font-size: 14.5px;
   white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .bq-conta:hover {
@@ -1200,7 +1222,7 @@ button:focus-visible {
   color: var(--bq-azul);
 }
 
-.bq-conta[aria-current='page'] {
+.bq-conta[aria-current="page"] {
   background: var(--bq-azul-nevoa);
   color: var(--bq-azul);
 }
@@ -1232,9 +1254,11 @@ button:focus-visible {
       rgba(12, 18, 38, 0.12) 60%,
       rgba(12, 18, 38, 0) 72%
     ),
-    url('../assets/banner-editorial.webp');
+    url("../assets/banner-editorial.webp");
   background-size: cover, cover;
-  background-position: center, center right;
+  background-position:
+    center,
+    center right;
   background-repeat: no-repeat, no-repeat;
 }
 
@@ -1296,7 +1320,9 @@ button:focus-visible {
   text-decoration: none;
   cursor: pointer;
   border: 0;
-  transition: transform 0.12s ease, background-color 0.15s ease;
+  transition:
+    transform 0.12s ease,
+    background-color 0.15s ease;
 }
 
 .bq-botao:hover {
@@ -1378,7 +1404,7 @@ button:focus-visible {
     width: 100%;
     /* Recorte na área dos personagens: robô, as três crianças e os ícones. */
     aspect-ratio: 2 / 1;
-    background-image: url('../assets/banner-editorial.webp');
+    background-image: url("../assets/banner-editorial.webp");
     background-size: cover;
     background-position: 64% center;
   }
@@ -1469,11 +1495,10 @@ button:focus-visible {
   }
 
   .bq-menu-celular a:hover,
-  .bq-menu-celular a[aria-current='page'] {
+  .bq-menu-celular a[aria-current="page"] {
     background: var(--bq-azul-nevoa);
     color: var(--bq-azul);
   }
-
 }
 
 @media (max-width: 680px) {
@@ -1554,7 +1579,9 @@ button:focus-visible {
   text-decoration: none;
   color: var(--bq-tinta);
   border: 1px solid transparent;
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .bq-categoria:hover {
@@ -1938,7 +1965,9 @@ button:focus-visible {
   border: 1px solid var(--bq-borda);
   text-decoration: none;
   color: var(--bq-tinta);
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .bq-turmas-lista a:hover {
@@ -2365,3 +2394,212 @@ button:focus-visible {
   }
 }
 
+/* Identidade visual Agreste Maker */
+
+body {
+  background-color: var(--bq-papel);
+  color: var(--bq-tinta);
+}
+
+.bq-hero {
+  background: var(--bq-papel);
+  background-image: none;
+}
+
+.bq-hero h1 {
+  color: var(--bq-tinta);
+}
+
+.bq-hero h1 em {
+  color: var(--bq-azul);
+}
+
+.bq-hero-linha {
+  color: var(--bq-tinta-media);
+}
+
+.bq-botao-principal,
+.bq-jogar {
+  background: var(--bq-azul);
+  color: #ffffff;
+}
+
+.bq-botao-principal:hover,
+.bq-jogar:hover {
+  background: var(--bq-azul-forte);
+}
+
+.bq-marca img {
+  width: auto;
+  height: 64px;
+  max-width: 220px;
+  object-fit: contain;
+}
+
+.bq-cabecalho {
+  background: #faf7f2;
+  border-bottom: 1px solid #ddd6cc;
+}
+.bq-hero {
+  background: #faf7f2;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+}
+
+.bq-hero-texto {
+  max-width: 720px;
+}
+
+.bq-hero h1 {
+  color: #2b2623;
+}
+
+.bq-hero h1 em {
+  color: #c85a32;
+}
+
+.bq-hero-linha {
+  color: #554b44;
+}
+
+.bq-hero-arte,
+.bq-hero-placas {
+  display: none;
+}
+
+.bq-card {
+  background: #efece6;
+  border-color: #ddd6cc;
+}
+
+.bq-card-titulo {
+  color: #2b2623;
+}
+
+.bq-card-sinopse {
+  color: #554b44;
+}
+
+.bq-card-rodape {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bq-selo {
+  background: #e3ebe2;
+  color: #4a6b53;
+}
+
+.am-capa-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  background: #4a6b53;
+  color: #faf7f2;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.am-categorias {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.am-categorias h2 {
+  margin-bottom: 24px;
+  color: #2b2623;
+}
+
+.am-categorias-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.am-categoria {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.am-categoria:hover {
+  transform: translateY(-4px);
+}
+
+.am-categoria h3,
+.am-categoria p {
+  margin: 0;
+}
+
+.am-destaques {
+  background: #efece6;
+  padding: 48px 0;
+}
+
+.am-titulo-secao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.am-titulo-secao h2 {
+  color: #2b2623;
+  margin-bottom: 8px;
+}
+
+.am-sobre {
+  padding: 56px 0;
+  background: #faf7f2;
+}
+
+.am-sobre p {
+  max-width: 750px;
+  margin: 16px 0 24px;
+  line-height: 1.7;
+}
+
+.bq-rodape-escuro {
+  background: #2b2623;
+  color: #faf7f2;
+}
+
+.bq-rodape-escuro h2,
+.bq-rodape-escuro h3 {
+  color: #faf7f2;
+}
+
+.bq-rodape-escuro p,
+.bq-rodape-escuro a,
+.bq-rodape-escuro small {
+  color: #efece6;
+}
+
+.bq-rodape-escuro a:hover {
+  color: #d9a45b;
+}
+
+.bq-rodape-colunas {
+  padding-top: 48px;
+  padding-bottom: 40px;
+}
+
+.am-logo-uneb {
+  max-width: 120px;
+  height: auto;
+  background: #faf7f2;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.bq-rodape-base {
+  border-top: 1px solid #554b44;
+}
