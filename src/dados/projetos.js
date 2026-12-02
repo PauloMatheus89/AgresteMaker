@@ -27,34 +27,76 @@ export const CATEGORIAS = [
     fundo: "#F5E4DA",
     descricao: "Circuitos, sensores e dispositivos.",
   },
+  {
+    slug: "iot",
+    nome: "Internet das Coisas",
+    cor: "#4A6B53",
+    fundo: "#E3EBE2",
+    descricao: "Dispositivos conectados e monitoramento inteligente.",
+  },
 ];
 
 export const PROJETOS = [
   {
-    slug: "robo-seguidor-de-linha",
-    titulo: "Robô Seguidor de Linha",
-    subtitulo: "Robótica e automação",
-    sinopse: "Protótipo de robô que segue trajetos automaticamente.",
+    slug: "beeduino",
+
+    titulo: "BeeDuino",
+
+    subtitulo: "Monitoramento inteligente de colmeias",
+
+    sinopse:
+      "Sistema de monitoramento de colmeias utilizando sensores e Internet das Coisas.",
+
     descricao:
-      "Projeto de robótica utilizando sensores para identificar e seguir um trajeto.",
-    categorias: ["robotica", "eletronica"],
-    tecnologias: ["Arduino", "C++", "Sensores"],
-    capa: "/projetos/robo-seguidor.webp",
+      "Projeto de extensão da UNEB voltado ao monitoramento de temperatura e umidade de colmeias. Utiliza uma placa ESP32 integrada a sensores e a um aplicativo para Windows e Android, permitindo acompanhar informações e consultar históricos e estatísticas.",
+
+    categorias: ["eletronica", "programacao", "iot"],
+
+    tecnologias: [
+      "ESP32",
+      "DHT22",
+      "C++",
+      "Qt",
+      "Supabase",
+      "Bluetooth",
+      "Wi-Fi",
+    ],
+
+    capa: null,
+
     github:
-      "https://github.com/gabrielBispoTolentino/ProjExtensao-UNEB-Abelhas.git",
+      "https://github.com/gabrielBispoTolentino/ProjExtensao-UNEB-Abelhas",
+
     autores: [],
   },
   {
-    slug: "modelagem-3d",
-    titulo: "Modelagem e Impressão 3D",
-    subtitulo: "Prototipagem digital",
-    sinopse: "Criação de modelos digitais para fabricação de objetos.",
+    slug: "tomagoshi-esp32",
+
+    titulo: "Tomagoshi ESP32",
+
+    subtitulo: "Robô interativo e mascote virtual",
+
+    sinopse:
+      "Robô de mesa inspirado no Tamagotchi, desenvolvido com ESP32 e impressão 3D.",
+
     descricao:
-      "Projeto voltado à aprendizagem de modelagem tridimensional e fabricação digital.",
-    categorias: ["impressao-3d"],
-    tecnologias: ["Modelagem 3D", "Impressão 3D"],
-    capa: "/projetos/robo-seguidor.webp",
+      "Projeto que integra programação, eletrônica, robótica e fabricação digital. O dispositivo apresenta um mascote virtual interativo com expressões, indicadores de energia, felicidade e saciedade, além de minijogos e funcionalidades de interação com o usuário.",
+
+    categorias: ["robotica", "impressao-3d", "programacao", "eletronica"],
+
+    tecnologias: [
+      "ESP32",
+      "Arduino IDE",
+      "C++",
+      "Display TFT ST7735",
+      "Impressão 3D",
+      "EEPROM",
+    ],
+
+    capa: null,
+
     github: "https://github.com/NanSP/tomagoshi_ESP32",
+
     autores: [],
   },
 ];
