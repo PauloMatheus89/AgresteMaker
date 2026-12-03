@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import RolarAoTopo from "./componentes/RolarAoTopo";
@@ -19,7 +20,10 @@ export function Rotas() {
 
       <Route path="/sobre" element={<Sobre />} />
 
-      <Route path="/jogos" element={<Navigate to="/projetos" replace />} />
+      <Route
+        path="/jogos"
+        element={<Navigate to="/projetos" replace />}
+      />
 
       <Route path="*" element={<NaoEncontrada />} />
     </Routes>
@@ -28,9 +32,8 @@ export function Rotas() {
 
 function App() {
   return (
-    <BrowserRouter basename="/">
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <RolarAoTopo />
-
       <Rotas />
     </BrowserRouter>
   );
