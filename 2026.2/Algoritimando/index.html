@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Algoritimando</title>
+    <!-- modo instalável: manifesto, ícones e cor da barra (pwa.js) -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#8a63c7" />
+    <meta name="description" content="Jogo educativo que ensina algoritmos: ajude os moradores da cidade, passo a passo." />
+    <link rel="icon" type="image/png" href="img/icones/favicon-64.png" />
+    <link rel="apple-touch-icon" href="img/icones/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Algoritimando" />
+    <!-- fontes guardadas no projeto: o jogo funciona sem internet -->
+    <link rel="stylesheet" href="fontes/fontes.css?v=202611251330" />
+    <link rel="stylesheet" href="style.css?v=202611251330" />
+  </head>
+  <body>
+    <div id="stage">
+      <section class="screen bg-city" id="menu">
+        <h1 class="logo">Algoritimando</h1>
+        <!-- créditos da equipe, no canto do menu (app.js) -->
+        <button class="chip menu-creditos" id="bCreditos" type="button">Créditos</button>
+        <!-- versão do jogo (js/versao.js, escrito por ferramentas/gerar-sw.js) -->
+        <small class="menu-versao" id="versaoJogo"></small>
+        <img class="menu-robo" src="img/robo-sorrindo.webp" alt="" />
+        <div class="menu-btns">
+          <button class="btn" id="bPlay">Jogar</button>
+          <button class="btn green" id="bSound" type="button">
+            Configurações
+          </button>
+          <button class="btn ghost" id="bHow">Como jogar</button>
+          <div class="menu-linha">
+            <button class="btn ghost small" id="bHistoria" type="button">
+              Ver a história
+            </button>
+            <button
+              class="btn ghost small perigo"
+              id="bReiniciar"
+              type="button"
+            >
+              Reiniciar o jogo
+            </button>
+          </div>
+          <!-- Área do professor: fora do jogo por enquanto (editor.html continua no projeto) -->
+          <button class="btn ghost small" id="bProf" hidden>
+            Área do professor
+          </button>
+        </div>
+      </section>
+
+      <section class="screen" id="story">
+        <div class="scene" id="sceneArt"></div>
+        <button class="btn small skip" id="bSkip">Pular ›</button>
+        <p class="caption" id="sceneText"></p>
+        <div class="dots" id="dots"></div>
+        <button class="btn next" id="bNext">Avançar ›</button>
+      </section>
+
+      <!-- animação final: quadros como os da abertura, com zoom lento,
+           confete e o álbum completo (final.js) -->
+      <section class="screen" id="fim">
+        <div class="scene" id="fimArte"></div>
+        <div class="fim-album" id="fimAlbum" hidden></div>
+        <div class="confete" id="fimConfete" aria-hidden="true"></div>
+        <button class="btn small skip" id="bFimPular">Pular ›</button>
+        <p class="caption" id="fimTexto"></p>
+        <div class="dots" id="fimDots"></div>
+        <button class="btn next" id="bFimNext">Avançar ›</button>
+      </section>
+
+      <section class="screen bg-sand" id="char">
+        <div class="panel char-panel">
+          <!-- crachá do agente: no mesmo desenho do crachá da promoção
+               (img/ui/cracha-agente.webp), com a foto e o nome de verdade -->
+          <div class="cracha" id="cracha">
+            <span class="cracha-presilha" aria-hidden="true"></span>
+            <div class="cracha-moldura">
+              <div class="cracha-cartao">
+                <p class="cracha-topo">
+                  <b>Algoritimando</b><small>Agência de Ajuda</small>
+                </p>
+                <div class="cracha-foto">
+                  <img id="badgeFace" src="img/av0.webp" alt="" />
+                </div>
+                <b class="cracha-nome" id="badgeName">Agente</b>
+                <span class="cracha-cargo" id="badgeCargo">Estagiário</span>
+                <span class="cracha-estrelas" id="badgeEstrelas" aria-hidden="true"
+                  ><img src="img/ui/estrela.webp" alt="" /><img
+                    src="img/ui/estrela.webp"
+                    alt=""
+                  /><img src="img/ui/estrela.webp" alt=""
+                /></span>
+                <span class="cracha-rodape">
+                  <img src="img/ui/cracha-icone.webp" alt="" /><span
+                    class="cracha-codigo"
+                    id="badgeCodigo"
+                    >AG-0000</span
+                  >
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="char-form">
+            <h2>Quem é você, agente?</h2>
+            <div class="avatars">
+              <button class="avatar sel" data-a="0" aria-label="Agente 1">
+                <img src="img/av0.webp" alt="" />
+              </button>
+              <button class="avatar" data-a="1" aria-label="Agente 2">
+                <img src="img/av1.webp" alt="" />
+              </button>
+              <button class="avatar" data-a="2" aria-label="Agente 3">
+                <img src="img/av2.webp" alt="" />
+              </button>
+              <button class="avatar" data-a="3" aria-label="Agente 4">
+                <img src="img/av3.webp" alt="" />
+              </button>
+              <button class="avatar" data-a="4" aria-label="Agente 5">
+                <img src="img/av4.webp" alt="" />
+              </button>
+              <button class="avatar" data-a="5" aria-label="Agente 6">
+                <img src="img/av5.webp" alt="" />
+              </button>
+              <!-- agente secreto: aparece depois de 10 toques na terceira
+                   estrela do crachá (app.js) -->
+              <button
+                class="avatar avatar-secreto"
+                data-a="6"
+                aria-label="Agente secreto"
+                hidden
+              >
+                <img src="img/av6.webp" alt="" />
+              </button>
+            </div>
+            <!-- os selos das ideias já conquistadas (app.js) -->
+            <div class="cracha-selos" id="badgeSelos" aria-label="Selos"></div>
+            <input id="nameIn" maxlength="14" placeholder="Digite seu nome" />
+            <button class="btn" id="bConfirm">Confirmar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen bg-hub" id="hub">
+        <header class="top">
+          <button
+            class="chip home"
+            data-home
+            title="Voltar ao menu principal"
+            aria-label="Voltar ao menu principal"
+          >
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3.2 2.8 11h2.7v9.3h5V14h3v6.3h5V11h2.7Z" />
+            </svg></button
+          ><button
+            class="chip who"
+            type="button"
+            title="Trocar de agente"
+          ></button>
+          <h2 class="title-box">Central de chamados</h2>
+          <span class="chip starsum"
+            ><img src="img/ui/estrela.webp" alt="" />
+            <b class="gStars">0</b></span
+          >
+        </header>
+        <!-- mapa da cidade: cada lugar abre os chamados do seu cliente -->
+        <div
+          class="mapa"
+          id="mapa"
+          role="group"
+          aria-label="Mapa da cidade"
+        ></div>
+        <!-- lista de chamados: usada na seção "Em progresso" -->
+        <div class="hub-grid" id="calls" hidden></div>
+        <aside class="side">
+          <div class="guide">
+            <div class="face"><img src="img/guide.webp" alt="" /></div>
+            <b>Robô-guia</b>
+            <p id="hubMsg"></p>
+          </div>
+          <div class="guide prog">
+            <small>Chamados concluídos</small
+            ><strong id="progTxt">0 de 8</strong>
+            <div class="bar"><i id="progBar"></i></div>
+            <!-- o próximo objetivo: Agente, Agente Sênior ou nenhum -->
+            <small class="prog-meta" id="progMeta"></small>
+            <button class="btn small" id="bAlbum" type="button">
+              Meu álbum
+            </button>
+            <button class="btn ghost small" id="bIdeias" type="button">
+              Meus aprendizados
+            </button>
+            <!-- só depois de concluir os 8 chamados (app.js) -->
+            <button class="btn ghost small" id="bCertificado" type="button" hidden>
+              Meu certificado
+            </button>
+          </div>
+          <!-- protótipos de chamados novos, atrás de senha (em-progresso.js).
+               Escondido por enquanto: para mostrar, tire o "hidden". -->
+          <button
+            class="btn ghost small em-progresso-botao"
+            id="bEmProgresso"
+            type="button"
+            hidden
+          >
+            Em progresso
+          </button>
+        </aside>
+      </section>
+
+      <section class="screen" id="fase">
+        <header class="top">
+          <button
+            class="chip home"
+            data-home
+            title="Voltar ao menu principal"
+            aria-label="Voltar ao menu principal"
+          >
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3.2 2.8 11h2.7v9.3h5V14h3v6.3h5V11h2.7Z" />
+            </svg></button
+          ><button
+            class="chip who"
+            type="button"
+            title="Trocar de agente"
+          ></button>
+          <div class="title-box fase-faixa">
+            <h2 class="fase-titulo"></h2>
+            <p class="fase-instrucao"></p>
+          </div>
+          <span
+            class="chip starsum contador-estrelas"
+            role="img"
+            aria-label="0 estrelas"
+            ><img src="img/ui/estrela.webp" alt="" />
+            <b class="contador-estrelas-num">0</b></span
+          >
+        </header>
+        <div class="fase-arte">
+          <!-- ver a cena do chamado em tela cheia (jogo.js) -->
+          <button
+            class="chip cena-cheia-btn"
+            id="btn-cena-cheia"
+            type="button"
+            title="Ver a cena em tela cheia"
+            aria-label="Ver a cena em tela cheia"
+          >
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+            </svg>
+            <span class="cena-cheia-texto">Tela cheia</span>
+          </button>
+        </div>
+        <main class="area-jogo">
+          <!-- Tabuleiro: um espaço numerado por passo (montado pelo jogo.js) -->
+          <section
+            class="tabuleiro"
+            aria-label="Tabuleiro com os passos em ordem"
+          >
+            <ol class="tabuleiro-grade"></ol>
+            <!-- resultado do "Verificar" (jogo.js) -->
+            <p class="verificacao" role="status" hidden></p>
+          </section>
+          <!-- Bandeja: as cartas entram embaralhadas (montada pelo jogo.js) -->
+          <section class="bandeja" aria-label="Cartas ainda não usadas">
+            <ul class="bandeja-fila"></ul>
+          </section>
+          <!-- Montagem: a imagem que se monta conforme as cartas (montagem.js) -->
+          <section class="montagem" aria-hidden="true" hidden></section>
+        </main>
+        <!-- Robô-guia: fala da fase e, quando a criança erra, a
+             explicação do erro (sempre do PRIMEIRO problema) -->
+        <aside class="guia">
+          <div class="face">
+            <img class="guia-rosto" src="img/guide.webp" alt="" />
+          </div>
+          <div class="guia-fala">
+            <b>Robô-guia</b>
+            <p class="mascote-balao"></p>
+          </div>
+        </aside>
+        <footer class="rodape">
+          <button
+            class="chip progresso"
+            id="btn-niveis"
+            type="button"
+            title="Escolher nível"
+          >
+            <span class="progresso-texto">Nível 1 de 5</span> ▾
+          </button>
+          <div class="rodape-direita">
+            <!-- só no celular deitado: a montagem troca de lugar com a bandeja (montagem.js) -->
+            <button
+              class="chip"
+              id="btn-montagem"
+              type="button"
+              aria-pressed="false"
+              hidden
+            >
+              Ver montagem
+            </button>
+            <button class="btn green" id="btn-verificar" type="button" disabled>
+              Verificar
+            </button>
+            <button class="chip" id="btn-dica" type="button">
+              <span class="dica-icone"
+                ><img src="img/ui/dica.webp" alt="" /><b
+                  class="dica-restantes"
+                  aria-hidden="true"
+                  >1</b
+                ></span
+              >
+              <span class="dica-pedir">Pedir dica</span
+              ><span class="dica-curta">Dica</span>
+            </button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Lição: a atividade vira conceito (conteúdo vem da fase.licao) -->
+      <section class="screen" id="licao">
+        <div class="licao-arte" aria-hidden="true"></div>
+        <header class="top">
+          <button
+            class="chip home"
+            data-home
+            title="Voltar ao menu principal"
+            aria-label="Voltar ao menu principal"
+          >
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3.2 2.8 11h2.7v9.3h5V14h3v6.3h5V11h2.7Z" />
+            </svg></button
+          ><button
+            class="chip who"
+            type="button"
+            title="Trocar de agente"
+          ></button>
+          <span class="chip starsum"
+            ><img src="img/ui/estrela.webp" alt="" />
+            <b class="gStars">0</b></span
+          >
+        </header>
+        <section
+          class="panel conclusao-painel"
+          role="dialog"
+          aria-labelledby="conclusao-parabens conclusao-pergunta"
+          tabindex="-1"
+        >
+          <header class="conclusao-topo">
+            <p class="title-box conclusao-parabens" id="conclusao-parabens">
+              <img src="img/ui/estrela.webp" alt="" /> Parabéns! Você completou o
+              nível!
+            </p>
+            <p class="conclusao-progresso conclusao-progresso-texto"></p>
+          </header>
+          <div class="conclusao-corpo">
+            <h3 class="conclusao-pergunta" id="conclusao-pergunta">
+              <span class="conclusao-pergunta-texto"></span>
+            </h3>
+            <!-- para a criança: a imagem que representa a lição -->
+            <div class="licao-imagem" role="img"></div>
+            <!-- para o professor: o texto da lição, atrás de um botão -->
+            <div class="licao-professor" id="licao-professor" hidden>
+              <div class="conclusao-texto"></div>
+              <div class="conclusao-reflexao">
+                <h3>Pense e converse</h3>
+                <ul></ul>
+              </div>
+            </div>
+            <button
+              class="btn ghost small licao-botao-prof"
+              type="button"
+              aria-expanded="false"
+              aria-controls="licao-professor"
+            >
+              Ler a lição
+            </button>
+          </div>
+          <footer class="conclusao-rodape">
+            <!-- o selo da ideia: só na lição que fecha um chamado com selo -->
+            <div class="licao-selo" hidden>
+              <span class="licao-selo-disco"></span>
+              <p>
+                <small>Selo conquistado</small>
+                <b class="licao-selo-nome"></b>
+                <span class="licao-selo-frase"></span>
+              </p>
+            </div>
+            <div class="rewards">
+              <div>
+                <img src="img/ui/estrela.webp" alt="" /><b
+                  class="premio-estrelas"
+                  >+1 estrela</b
+                >
+              </div>
+              <div>
+                <img src="img/ui/dica.webp" alt="" /><b class="premio-dicas"
+                  >+1 dica</b
+                >
+              </div>
+              <!-- figurinha nova no álbum: só na primeira vez que o nível é concluído -->
+              <div class="premio-figurinha" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 3h10l4 4v14H5Z" />
+                  <path d="M15 3v4h4" />
+                </svg>
+                <b>+1 figurinha</b>
+              </div>
+            </div>
+            <button class="btn conclusao-continuar" type="button">
+              <span class="conclusao-continuar-texto">Próximo nível</span> ›
+            </button>
+          </footer>
+        </section>
+      </section>
+
+      <section class="screen bg-promo" id="promo">
+        <header class="top">
+          <button
+            class="chip home"
+            data-home
+            title="Voltar ao menu principal"
+            aria-label="Voltar ao menu principal"
+          >
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3.2 2.8 11h2.7v9.3h5V14h3v6.3h5V11h2.7Z" />
+            </svg></button
+          ><button
+            class="chip who"
+            type="button"
+            title="Trocar de agente"
+          ></button
+          ><span class="chip starsum"
+            ><img src="img/ui/estrela.webp" alt="" />
+            <b class="gStars">0</b></span
+          >
+        </header>
+        <div class="hero" id="promoHero"></div>
+        <aside class="promo-card">
+          <h3 class="title-box">Promoção!</h3>
+          <img
+            class="badge-sm"
+            id="promoCracha"
+            src="img/ui/cracha-agente.webp"
+            alt="Crachá de Agente"
+          />
+          <p class="rank">
+            <span id="promoDe">Estagiário</span> →
+            <span class="on" id="promoPara">Agente</span>
+          </p>
+          <b id="promoFrase">Agora você é Agente!</b>
+          <button class="btn small" id="bPromoNext">Continuar ›</button>
+        </aside>
+      </section>
+
+      <section class="screen bg-sand" id="final">
+        <!-- os personagens dos chamados concluídos (montado pelo app.js) -->
+        <div class="cast" id="cast"></div>
+        <div class="panel final-panel">
+          <h2>Missão cumprida, <span id="finName"></span>!</h2>
+          <p id="finTexto">
+            Você ajudou a cidade inteira seguindo passos, repetindo, decidindo e
+            fazendo duas coisas ao mesmo tempo. Tudo isso é algoritmo!
+          </p>
+          <div class="final-selos" id="finSelos"></div>
+          <p class="final-stars">
+            <img src="img/ui/estrela.webp" alt="" />
+            <b id="finStarsN">0</b> estrelas
+          </p>
+          <div class="row final-extras">
+            <button class="btn ghost small" id="bFimAlbum" type="button">Ver meu álbum</button
+            ><button class="btn small dourado" id="bFimCertificado" type="button">Meu certificado</button
+            ><button class="btn ghost small" id="bFimRever" type="button">Rever a animação</button>
+          </div>
+          <div class="row">
+            <button class="btn perigo" id="bAgain" type="button">Jogar de novo</button
+            ><button class="btn brown" id="bToHub">Voltar à central</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meus aprendizados: os selos, com a frase e uma carta de exemplo -->
+      <div class="modal" id="ideias">
+        <div class="panel ideias-painel">
+          <h2>Meus aprendizados</h2>
+          <ul class="ideias-lista"></ul>
+          <button class="btn ghost" id="bIdeiasFechar" type="button">
+            Voltar ao mapa
+          </button>
+        </div>
+      </div>
+
+      <!-- Certificado para imprimir (final.js). Na impressão, só ele aparece. -->
+      <div class="modal" id="certificado" role="dialog" aria-modal="true" aria-label="Certificado">
+        <!-- a entrada com festa, no ritmo do som do certificado (final.js) -->
+        <div class="cert-efeitos" aria-hidden="true">
+          <div class="cert-luz"></div>
+          <div class="cert-raios"></div>
+          <div class="cert-clarao"></div>
+          <div class="cert-confete"></div>
+        </div>
+        <div class="certificado-caixa">
+          <article class="certificado-folha">
+            <div class="certificado-moldura">
+              <p class="certificado-jogo">Algoritimando</p>
+              <h2 class="certificado-titulo">Certificado de Agente Sênior</h2>
+              <p class="certificado-frase">Certificamos que</p>
+              <p class="certificado-nome" id="certNome"></p>
+              <p class="certificado-texto" id="certTexto"></p>
+              <ul class="certificado-ideias" id="certIdeias"></ul>
+              <!-- estrelas, código e data logo abaixo das ideias, longe das assinaturas -->
+              <div class="certificado-dados">
+                <span><b id="certEstrelas">0</b> estrelas</span>
+                <span>Código <b id="certCodigo"></b></span>
+                <span id="certData"></span>
+              </div>
+              <div class="certificado-rodape">
+                <img class="certificado-rosto" id="certRosto" alt="" />
+                <div class="certificado-assinaturas">
+                  <span>Professor(a)</span>
+                  <span>Aluno(a)</span>
+                </div>
+                <img class="certificado-guia" src="img/robo-feliz.webp" alt="" />
+              </div>
+            </div>
+          </article>
+          <p class="certificado-dica">Na hora de imprimir, escolha a folha <b>deitada</b> (paisagem).</p>
+          <div class="row certificado-botoes">
+            <button class="btn" id="bCertImprimir" type="button">Imprimir</button
+            ><button class="btn ghost" id="bCertFechar" type="button">Fechar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meu álbum: uma figurinha (a imagem da lição) por nível concluído (album.js) -->
+      <div class="modal" id="album" role="dialog" aria-modal="true" aria-labelledby="album-h">
+        <div class="panel album-painel">
+          <header class="album-topo">
+            <h2 id="album-h">Meu álbum</h2>
+            <div class="album-progresso">
+              <small class="album-contador">0 de 32 figurinhas</small>
+              <div class="bar album-barra"><i></i></div>
+            </div>
+          </header>
+          <nav class="album-abas" aria-label="Chamados do álbum"></nav>
+          <div class="album-corpo">
+            <button class="chip album-anterior" type="button" aria-label="Página anterior">‹</button>
+            <section class="album-pagina">
+              <div class="album-cabeca">
+                <b class="album-titulo"></b>
+                <small class="album-local"></small>
+              </div>
+              <div class="album-espacos"></div>
+            </section>
+            <button class="chip album-proxima" type="button" aria-label="Próxima página">›</button>
+          </div>
+          <button class="btn ghost album-fechar" type="button">Fechar o álbum</button>
+          <div class="album-zoom" hidden>
+            <div class="album-zoom-cartao">
+              <span class="album-zoom-imagem" role="img" aria-label="Figurinha"></span>
+              <small class="album-zoom-nivel"></small>
+              <b class="album-zoom-texto"></b>
+              <span class="album-zoom-dica">Toque para fechar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- a cena do chamado em tela cheia: toque em qualquer lugar fecha -->
+      <div
+        class="modal cena-cheia"
+        id="cena-cheia"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Cena do chamado"
+      >
+        <div class="cena-cheia-imagem" role="img" aria-label="Cena do chamado"></div>
+        <button class="btn ghost small cena-cheia-fechar" id="btn-cena-fechar" type="button">
+          Fechar
+        </button>
+      </div>
+
+      <div class="modal" id="local">
+        <div class="panel local-painel">
+          <div class="local-cabeca">
+            <img class="local-rosto" alt="" />
+            <h2 class="local-nome"></h2>
+          </div>
+          <div class="local-chamados"></div>
+          <button class="btn ghost local-fechar" type="button">
+            Voltar ao mapa
+          </button>
+        </div>
+      </div>
+
+      <div class="modal" id="reiniciar">
+        <div class="panel">
+          <h2>Reiniciar o jogo?</h2>
+          <p>
+            Todo o progresso será apagado: estrelas, dicas, níveis concluídos, o
+            nome e o agente escolhido. O jogo volta para o começo, com a
+            história. Isso não pode ser desfeito.
+          </p>
+          <div class="row">
+            <button class="btn ghost" id="bReiniciarNao" type="button">
+              Cancelar
+            </button>
+            <button class="btn perigo" id="bReiniciarSim" type="button">
+              Sim, apagar tudo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- "Jogar de novo" da tela final: confirma antes de zerar (app.js) -->
+      <div class="modal" id="again">
+        <div class="panel">
+          <h2>Jogar tudo de novo?</h2>
+          <p>
+            As estrelas, as dicas, as figurinhas e os selos serão apagados, e
+            todos os chamados voltam para o nível 1. O seu nome continua. Isso
+            não pode ser desfeito.
+          </p>
+          <div class="row">
+            <button class="btn ghost" id="bAgainNao" type="button">
+              Cancelar
+            </button>
+            <button class="btn perigo" id="bAgainSim" type="button">
+              Sim, recomeçar
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modal" id="niveis">
+        <div class="panel">
+          <h2 class="niveis-titulo"></h2>
+          <p>
+            Escolha um nível para jogar. Os que você já fez podem ser jogados de
+            novo!
+          </p>
+          <div class="lista-niveis"></div>
+          <button class="btn ghost niveis-fechar" type="button">Voltar</button>
+        </div>
+      </div>
+      <div class="modal" id="senha">
+        <div class="panel">
+          <h2>Em progresso</h2>
+          <p>
+            Protótipos de chamados novos, ainda sem imagens, para testar os
+            passos e as explicações. Digite a senha:
+          </p>
+          <input
+            class="senha-campo"
+            id="senhaCampo"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="12"
+            aria-label="Senha"
+          />
+          <p class="aviso-prof" id="senhaAviso" hidden></p>
+          <div class="row">
+            <button class="btn ghost" id="bSenhaCancelar" type="button">
+              Cancelar
+            </button>
+            <button class="btn" id="bSenhaEntrar" type="button">Entrar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" id="prof">
+        <div class="panel">
+          <h2>Área do professor</h2>
+          <p>
+            Abra um chamado criado na Área do professor (arquivo .json salvo
+            neste computador) para a turma jogar, ou crie um novo.
+          </p>
+          <p class="aviso-prof" id="avisoProf" hidden></p>
+          <div class="row">
+            <button class="btn" id="bAbrirProf" type="button">
+              Abrir chamado (.json)
+            </button>
+            <a class="btn brown" href="editor.html">Criar ou editar</a>
+          </div>
+          <button class="btn ghost small" id="bProfFechar" type="button">
+            Voltar
+          </button>
+          <input
+            type="file"
+            id="input-situacao"
+            accept=".json,application/json"
+            hidden
+          />
+        </div>
+      </div>
+      <!-- o momento do agente secreto: aparece uma vez, quando o
+           segredo da terceira estrela é descoberto (app.js) -->
+      <div class="modal segredo" id="segredo" role="dialog" aria-modal="true" aria-labelledby="segredoTitulo">
+        <div class="segredo-raios" aria-hidden="true"></div>
+        <div class="segredo-conteudo">
+          <p class="segredo-chamada">Você descobriu um segredo!</p>
+          <div class="segredo-retrato moldura-dourada">
+            <img src="img/av6.webp" alt="" />
+          </div>
+          <h2 id="segredoTitulo">Agente secreto desbloqueado</h2>
+          <button class="btn segredo-ok" id="bSegredoOk" type="button">Usar este agente</button>
+        </div>
+      </div>
+
+      <div class="modal" id="sons">
+        <div class="panel">
+          <h2>Configurações</h2>
+          <div class="som-linha">
+            <span class="som-nome">Música</span>
+            <button
+              class="btn small som-liga"
+              id="somMusica"
+              type="button"
+              aria-pressed="true"
+            >
+              Ligada
+            </button>
+            <input
+              class="som-volume"
+              id="volMusica"
+              type="range"
+              min="0"
+              max="100"
+              step="5"
+              aria-label="Volume da música"
+            />
+          </div>
+          <div class="som-linha">
+            <span class="som-nome">Efeitos</span>
+            <button
+              class="btn small som-liga"
+              id="somEfeitos"
+              type="button"
+              aria-pressed="true"
+            >
+              Ligados
+            </button>
+            <input
+              class="som-volume"
+              id="volEfeitos"
+              type="range"
+              min="0"
+              max="100"
+              step="5"
+              aria-label="Volume dos efeitos"
+            />
+          </div>
+          <!-- cartas no lugar: a carta tirada do tabuleiro volta para o mesmo lugar da bandeja -->
+          <div class="som-linha tela-linha" id="linhaCartasNoLugar">
+            <span class="som-nome">Cartas no lugar</span>
+            <button
+              class="btn small som-liga"
+              id="bCartasNoLugar"
+              type="button"
+              aria-pressed="true"
+            >
+              Ligado
+            </button>
+            <span class="tela-dica">Cada carta volta para o mesmo lugar da bandeja. Desligado, as cartas da bandeja se juntam.</span>
+          </div>
+          <!-- tela cheia: some onde o navegador não deixa (ex.: iPhone) -->
+          <div class="som-linha tela-linha" id="linhaTelaCheia">
+            <span class="som-nome">Tela cheia</span>
+            <button
+              class="btn small som-liga mudo"
+              id="bTelaCheia"
+              type="button"
+              aria-pressed="false"
+            >
+              Desligada
+            </button>
+            <span class="tela-dica">O jogo ocupa a tela toda, sem a barra do navegador.</span>
+          </div>
+          <!-- instalar: só pelo site e onde o navegador deixa (pwa.js) -->
+          <div class="som-linha tela-linha" id="linhaInstalar" hidden>
+            <span class="som-nome">Instalar o jogo</span>
+            <button class="btn small som-liga" id="bInstalar" type="button">Instalar</button>
+            <span class="tela-dica" id="instalarDica">Um ícone na tela do aparelho, e o jogo abre mesmo sem internet.</span>
+          </div>
+          <button class="btn" id="bSonsFechar" type="button">Pronto</button>
+        </div>
+      </div>
+
+      <!-- Créditos: tela inteira, cada pessoa num crachá de agente (style.css,
+           "créditos"). É a mesma tela que fecha o teaser. -->
+      <div class="modal creditos" id="creditos" role="dialog" aria-modal="true" aria-labelledby="creditos-h">
+        <div class="creditos-fundo" aria-hidden="true"></div>
+        <div class="creditos-brilhos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="creditos-conteudo">
+          <h2 class="creditos-faixa" id="creditos-h"><span>Créditos</span></h2>
+          <p class="creditos-sub">A equipe por trás de Algoritimando</p>
+          <ul class="creditos-equipe">
+            <li class="cred" style="--c: #8a63c7">
+              <span class="cred-cordao" aria-hidden="true"></span>
+              <div class="cracha">
+                <span class="cracha-presilha" aria-hidden="true"></span>
+                <div class="cracha-moldura">
+                  <div class="cracha-cartao">
+                    <p class="cracha-topo"><b>Algoritimando</b><small>Equipe</small></p>
+                    <span class="cred-iniciais" aria-hidden="true">PH</span>
+                    <b class="cracha-nome">Paulo Helder de Santana Souza</b>
+                    <span class="cracha-cargo">Idealizador e gestor do projeto</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="cred" style="--c: #e07a4f">
+              <span class="cred-cordao" aria-hidden="true"></span>
+              <div class="cracha">
+                <span class="cracha-presilha" aria-hidden="true"></span>
+                <div class="cracha-moldura">
+                  <div class="cracha-cartao">
+                    <p class="cracha-topo"><b>Algoritimando</b><small>Equipe</small></p>
+                    <span class="cred-iniciais" aria-hidden="true">MV</span>
+                    <b class="cracha-nome">Murilo do Vale Moreira Santana</b>
+                    <span class="cracha-cargo">Designer</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="cred" style="--c: #4fae6b">
+              <span class="cred-cordao" aria-hidden="true"></span>
+              <div class="cracha">
+                <span class="cracha-presilha" aria-hidden="true"></span>
+                <div class="cracha-moldura">
+                  <div class="cracha-cartao">
+                    <p class="cracha-topo"><b>Algoritimando</b><small>Equipe</small></p>
+                    <span class="cred-iniciais" aria-hidden="true">ME</span>
+                    <b class="cracha-nome">Maria Eduarda Nascimento Silva</b>
+                    <span class="cracha-cargo">Programadora</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="cred" style="--c: #3f8fc9">
+              <span class="cred-cordao" aria-hidden="true"></span>
+              <div class="cracha">
+                <span class="cracha-presilha" aria-hidden="true"></span>
+                <div class="cracha-moldura">
+                  <div class="cracha-cartao">
+                    <p class="cracha-topo"><b>Algoritimando</b><small>Equipe</small></p>
+                    <span class="cred-iniciais" aria-hidden="true">GS</span>
+                    <b class="cracha-nome">Gustavo Santos Souza</b>
+                    <span class="cracha-cargo">Programador</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+          <div class="creditos-orientador">
+            <span class="creditos-medalha" aria-hidden="true"></span>
+            <p><small>Professor orientador</small><b>Peterson Lobato</b></p>
+          </div>
+          <p class="creditos-uneb">Universidade do Estado da Bahia <span>UNEB</span></p>
+          <button class="btn" id="bCreditosFechar" type="button">Voltar</button>
+        </div>
+        <img class="creditos-robo" src="img/robo-feliz.webp" alt="" />
+      </div>
+
+      <div class="modal" id="how">
+        <div class="panel">
+          <h2>Como jogar</h2>
+          <p>
+            1. Escolha um chamado na central.<br />2. Arraste as cartas para os
+            espaços numerados — ou toque na carta e depois no espaço.<br />3.
+            Com tudo no lugar, toque em <b>Verificar</b>. Se algo estiver fora
+            de ordem, mova de novo — ou peça uma <b>dica</b>: o Robô-guia
+            explica o que está errado.<br />4. Quanto menos erros, mais
+            estrelas!
+          </p>
+          <button class="btn" id="bHowClose">Entendi</button>
+        </div>
+      </div>
+    <!-- avisos para leitor de tela (invisíveis na tela): movimentos
+         das cartas numa região, explicações de erro em outra -->
+    <div class="sr leitor-avisos" aria-live="polite"></div>
+    <div class="sr leitor-explicacao" aria-live="polite"></div>
+    <script src="js/versao.js?v=202611251330"></script>
+    <script src="js/motor.js?v=202611251330"></script>
+    <script src="js/comum.js?v=202611251330"></script>
+    <script src="js/situacoes.js?v=202611251330"></script>
+    <script src="js/em-progresso.js?v=202611251330"></script>
+    <script src="js/som.js?v=202611251330"></script>
+    <script src="js/progresso.js?v=202611251330"></script>
+    <script src="js/perfil.js?v=202611251330"></script>
+    <script src="js/arrasto.js?v=202611251330"></script>
+    <script src="js/conclusao.js?v=202611251330"></script>
+    <script src="js/montagem.js?v=202611251330"></script>
+    <script src="js/jogo.js?v=202611251330"></script>
+    <!-- a cópia do certificado que vai para a impressora (final.js) -->
+    <div id="impressao" aria-hidden="true"></div>
+    <script src="js/album.js?v=202611251330"></script>
+    <script src="js/final.js?v=202611251330"></script>
+    <script src="js/app.js?v=202611251330"></script>
+    <script src="js/pwa.js?v=202611251330"></script>
+  </body>
+</html>
