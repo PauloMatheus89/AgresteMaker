@@ -40,6 +40,21 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verificar HTML gerado
+        run: |
+          echo "===== HTML GERADO ====="
+          cat dist/index.html
+
+          if grep -q '/src/main.jsx' dist/index.html; then
+            echo "ERRO: HTML ainda aponta para src/main.jsx"
+            exit 1
+          fi
+
+          if ! grep -q '/AgresteMaker/assets/' dist/index.html; then
+            echo "ERRO: caminho dos assets está incorreto"
+            exit 1
+          fi
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
