@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Layout from '../componentes/Layout';
-import { TURMAS } from '../dados/jogos';
+import { TURMAS } from '../dados/projetosInfo';
 
 /**
  * Sobre o projeto e creditos.
@@ -63,13 +63,13 @@ function Sobre() {
                 {turma.curso} · {turma.disciplina} · {turma.periodo}
               </p>
 
-              {turma.jogos.map((jogo) => (
-                <p className="bq-jogo-creditos" key={jogo.slug}>
+              {turma.projetos.map((projeto) => (
+                <p className="bq-jogo-creditos" key={projeto.slug}>
                   <strong>
-                    <Link to={`/jogo/${jogo.slug}`}>{jogo.titulo}</Link>
+                    <Link to={`/jogo/${projeto.slug}`}>{projeto.titulo}</Link>
                   </strong>
                   <br />
-                  <span>{jogo.autores.join(' · ')}</span>
+                  <span>{projeto.autores.join(' · ')}</span>
                 </p>
               ))}
             </div>

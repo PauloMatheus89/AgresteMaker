@@ -22,7 +22,7 @@
 //
 // ============================================================================
 
-import { JOGOS } from './jogos.js';
+import { JOGOS } from './projetosInfo.js';
 
 const CHAVE_PERFIS = 'ba:perfis';
 const CHAVE_ATIVO = 'ba:perfilAtivo';
