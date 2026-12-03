@@ -1,3 +1,8 @@
+
+function caminhoPublico(caminho) {
+  return `${import.meta.env.BASE_URL}${caminho.replace(/^\/+/, "")}`;
+}
+
 export const CATEGORIAS = [
   {
     slug: "robotica",
@@ -216,14 +221,22 @@ export const PROJETOS = [
 
     autores: [],
   },
+
   {
     slug: "robo-otto",
     titulo: "Robô Otto Dançante",
     subtitulo: "Robótica e cultura maker",
-    sinopse: "O Otto DIY é um robô open-source de fácil montagem, que utiliza servomotores e um microcontrolador (geralmente Arduino Nano) para executar movimentos como caminhar, girar, agachar e dançar. É ideal para projetos educacionais, makers e experimentos com robótica.",
-    descricao: "O Projeto Otto é uma iniciativa de robótica educacional baseada no modelo open-source Otto DIY, que utiliza Arduino Nano, servomotores e sensores para executar movimentos como caminhar, girar, agachar e dançar. Sua construção envolve eletrônica, programação, soldagem e impressão 3D, proporcionando uma experiência prática de prototipagem e aprendizagem na cultura maker.",
+
+    sinopse:
+      "O Otto DIY é um robô open-source de fácil montagem, que utiliza servomotores e um microcontrolador (geralmente Arduino Nano) para executar movimentos como caminhar, girar, agachar e dançar. É ideal para projetos educacionais, makers e experimentos com robótica.",
+
+    descricao:
+      "O Projeto Otto é uma iniciativa de robótica educacional baseada no modelo open-source Otto DIY, que utiliza Arduino Nano, servomotores e sensores para executar movimentos como caminhar, girar, agachar e dançar. Sua construção envolve eletrônica, programação, soldagem e impressão 3D, proporcionando uma experiência prática de prototipagem e aprendizagem na cultura maker.",
+
     categorias: ["robotica"],
+
     tecnologias: ["Robótica", "Prototipagem", "Eletrônica", "Impressão 3D"],
+
     capa: "/projetos/dance/Dance%20(1).jpeg",
     imagens: [
       "/projetos/dance/Dance%20(1).jpeg",
@@ -240,17 +253,28 @@ export const PROJETOS = [
       "/projetos/dance/Dance%20(12).jpeg",
       "/projetos/dance/Dance%20(13).jpeg",
     ],
+
     github: "https://github.com/Angela-Vidal/otto-robot",
-    autores: ["Alessandra Lemos", "Angela Vidal"]
+
+    autores: ["Alessandra Lemos", "Angela Vidal"],
   },
+
   {
     slug: "meliponicultura3d",
     titulo: "Meliponicultura com Impressão 3D",
-    subtitulo: "Tecnologia e fabricação digital aplicadas à criação de abelhas sem ferrão.",
-    sinopse: "Projeto de desenvolvimento de componentes funcionais para colmeias de abelhas sem ferrão, utilizando impressão 3D para otimizar o manejo, a alimentação, a ventilação e a proteção das colônias.",
-    descricao: "Este projeto visa aprimorar o manejo de colmeias de abelhas (em caixas de madeira padrão) através de componentes funcionais desenvolvidos para impressão 3D em PET-G.",
+    subtitulo:
+      "Tecnologia e fabricação digital aplicadas à criação de abelhas sem ferrão.",
+
+    sinopse:
+      "Projeto de desenvolvimento de componentes funcionais para colmeias de abelhas sem ferrão, utilizando impressão 3D para otimizar o manejo, a alimentação, a ventilação e a proteção das colônias.",
+
+    descricao:
+      "Este projeto visa aprimorar o manejo de colmeias de abelhas (em caixas de madeira padrão) através de componentes funcionais desenvolvidos para impressão 3D em PET-G.",
+
     categorias: ["impressao-3d"],
+
     tecnologias: ["Impressão 3D", "Prototipagem"],
+
     capa: "/projetos/abelha/Abelha%20(1).jpeg",
     imagens: [
       "/projetos/abelha/Abelha%20(1).jpeg",
@@ -265,17 +289,34 @@ export const PROJETOS = [
       "/projetos/abelha/Abelha%20(7).jpeg",
       "/projetos/abelha/Abelha%20(7).mp4",
     ],
-    github: "https://github.com/albierygs/manual-meliponario-abelhas-com-impressao-3D",
-    autores: ["Albiery Gonçalves", "Cauane Galdino", "Leoman Cássio", "Joedson Nascimento", "Yude Lima"]
-  }, 
+
+    github:
+      "https://github.com/albierygs/manual-meliponario-abelhas-com-impressao-3D",
+
+    autores: [
+      "Albiery Gonçalves",
+      "Cauane Galdino",
+      "Leoman Cássio",
+      "Joedson Nascimento",
+      "Yude Lima",
+    ],
+  },
+
   {
     slug: "robomotion",
     titulo: "Robotmotion",
     subtitulo: "Pet eletrônico interativo com animações e estados emocionais.",
-    sinopse: "Pet eletrônico baseado em ESP8266 que simula estados emocionais e interações por meio de animações e programação embarcada.",
-    descricao: "'Robomotion' é um pet eletrônico feito para experimentar animação, estados emocionais e interação humano–dispositivo usando um ESP8266. Tamagotchi é marca registrada da Bandai; este projeto é apenas educacional e não oficial.",
+
+    sinopse:
+      "Pet eletrônico baseado em ESP8266 que simula estados emocionais e interações por meio de animações e programação embarcada.",
+
+    descricao:
+      "'Robomotion' é um pet eletrônico feito para experimentar animação, estados emocionais e interação humano–dispositivo usando um ESP8266. Tamagotchi é marca registrada da Bandai; este projeto é apenas educacional e não oficial.",
+
     categorias: ["robotica", "eletronica"],
+
     tecnologias: ["Robótica", "Prototipagem", "Eletrônica"],
+
     capa: "/projetos/tama/Tamagoxi%20(1).jpeg",
     imagens: [
       "/projetos/tama/Tamagoxi%20(1).jpeg",
@@ -293,17 +334,32 @@ export const PROJETOS = [
       "/projetos/tama/Tamagoxi%20(13).jpeg",
       "/projetos/tama/Tamagoxi%20(14).jpeg",
     ],
+
     github: "https://github.com/CaiqueSil/robotMotion",
-    autores: ["Leandro Alves", "Gabriel Brandão", "Caíque Silva", "Natan da Conceição"]
+
+    autores: [
+      "Leandro Alves",
+      "Gabriel Brandão",
+      "Caíque Silva",
+      "Natan da Conceição",
+    ],
   },
+
   {
     slug: "box",
     titulo: "Box-2.0",
     subtitulo: "Aprendizagem interativa de Arduino e programação para iniciantes",
-    sinopse: "Este projeto é uma caixa de aprendizagem interativa desenvolvida para simplificar e aprimorar a experiência de uso do Arduino, especialmente para adolescentes ou qualquer pessoa sem experiência prévia em programação.",
-    descricao: "A Box-2.0 é uma caixa educacional interativa desenvolvida para facilitar o aprendizado de eletrônica e programação com Arduino. Por meio de componentes simplificados e atividades práticas, o projeto torna a experimentação mais acessível e estimula a criatividade, especialmente entre iniciantes e pessoas sem experiência prévia em programação.",
+
+    sinopse:
+      "Este projeto é uma caixa de aprendizagem interativa desenvolvida para simplificar e aprimorar a experiência de uso do Arduino, especialmente para adolescentes ou qualquer pessoa sem experiência prévia em programação.",
+
+    descricao:
+      "A Box-2.0 é uma caixa educacional interativa desenvolvida para facilitar o aprendizado de eletrônica e programação com Arduino. Por meio de componentes simplificados e atividades práticas, o projeto torna a experimentação mais acessível e estimula a criatividade, especialmente entre iniciantes e pessoas sem experiência prévia em programação.",
+
     categorias: ["impressao-3d", "eletronica"],
-    tecnologias: ["Impressão 3D","Prototipagem", "Eletrônica"],
+
+    tecnologias: ["Impressão 3D", "Prototipagem", "Eletrônica"],
+
     capa: "/projetos/box/Box%20(1).jpeg",
     imagens: [
       "/projetos/box/Box%20(1).jpeg",
@@ -343,17 +399,27 @@ export const PROJETOS = [
       "/projetos/box/Box%20(35).jpeg",
       "/projetos/box/Box%20(36).jpeg",
     ],
+
     github: "https://github.com/luigiikk/box-2.0",
-    autores: ["Luigi Mateus", "Bruno Bispo", "Renan Carvalho", "João Filipe"]
+
+    autores: ["Luigi Mateus", "Bruno Bispo", "Renan Carvalho", "João Filipe"],
   },
+
   {
     slug: "codetable",
     titulo: "Computação Divertida: Floresta Encantada",
     subtitulo: "Jogo de tabuleiro educativo sobre lógica e programação.",
-    sinopse: "Aventura em uma floresta mágica com missões, desafios e trabalho em equipe.",
-    descricao: "Jogo de tabuleiro que ensina conceitos de computação por meio de comandos, desafios e resolução de problemas, estimulando o raciocínio lógico e a cooperação.",
-    categorias: ["impressao-3d","educacao"],
+
+    sinopse:
+      "Aventura em uma floresta mágica com missões, desafios e trabalho em equipe.",
+
+    descricao:
+      "Jogo de tabuleiro que ensina conceitos de computação por meio de comandos, desafios e resolução de problemas, estimulando o raciocínio lógico e a cooperação.",
+
+    categorias: ["impressao-3d", "educacao"],
+
     tecnologias: ["Impressão 3D", "Prototipagem"],
+
     capa: "/projetos/codetable/Codetable (3).jpeg",
     imagens: [
       "/projetos/codetable/Codetable%20(1).jpeg",
@@ -367,10 +433,17 @@ export const PROJETOS = [
       "/projetos/codetable/Codetable%20(9).jpeg",
       "/projetos/codetable/Codetable%20(10).jpeg",
     ],
-    github: "https://github.com/eduardapastore/Computacao..Divertida-Floresta..Encantada",
-    autores: ["Paulo Matheus", "Pedro Paulo", "Maria Eduarda", "João Cleber"]
-  }
-];
+
+    github:
+      "https://github.com/eduardapastore/Computacao..Divertida-Floresta..Encantada",
+
+    autores: ["Paulo Matheus", "Pedro Paulo", "Maria Eduarda", "João Cleber"],
+  },
+].map((projeto) => ({
+  ...projeto,
+  capa: caminhoPublico(projeto.capa),
+  imagens: projeto.imagens.map(caminhoPublico),
+}));
 
 export function acharProjeto(slug) {
   return PROJETOS.find((projeto) => projeto.slug === slug);
