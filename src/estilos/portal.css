@@ -2603,3 +2603,163 @@ body {
 .bq-rodape-base {
   border-top: 1px solid #554b44;
 }
+
+/* ===================================
+   GALERIA DE PROJETOS - AGRESTE MAKER
+=================================== */
+
+.am-galeria {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Imagem principal */
+
+.am-galeria-principal {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #efece6;
+  border: 1px solid #ddd6cc;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.am-galeria-imagem {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Botões de navegação */
+
+.am-galeria-seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  background: rgba(43, 38, 35, 0.8);
+  color: #ffffff;
+
+  border: none;
+  border-radius: 50%;
+
+  font-size: 18px;
+  cursor: pointer;
+
+  transition: background 0.2s;
+}
+
+.am-galeria-seta:hover {
+  background: #c85a32;
+}
+
+.am-galeria-anterior {
+  left: 12px;
+}
+
+.am-galeria-proxima {
+  right: 12px;
+}
+
+/* Contador */
+
+.am-galeria-contador {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+
+  background: rgba(43, 38, 35, 0.8);
+  color: #faf7f2;
+
+  padding: 6px 12px;
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Miniaturas */
+
+.am-galeria-miniaturas {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 0 10px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #c85a32 #efece6;
+}
+
+.am-galeria-miniatura {
+  flex-shrink: 0;
+
+  width: 88px;
+  height: 70px;
+
+  padding: 0;
+  overflow: hidden;
+
+  border: 2px solid #ddd6cc;
+  border-radius: 10px;
+
+  background: #efece6;
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s,
+    opacity 0.2s;
+}
+
+.am-galeria-miniatura img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.am-galeria-miniatura:hover {
+  border-color: #4a6b53;
+}
+
+.am-galeria-miniatura.ativa {
+  border-color: #c85a32;
+}
+
+/* Acessibilidade */
+
+.am-galeria-seta:focus-visible,
+.am-galeria-miniatura:focus-visible {
+  outline: 3px solid #4a6b53;
+  outline-offset: 2px;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+  .am-galeria-principal {
+    aspect-ratio: 4 / 3;
+  }
+
+  .am-galeria-miniatura {
+    width: 70px;
+    height: 56px;
+  }
+
+  .am-galeria-seta {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+}
