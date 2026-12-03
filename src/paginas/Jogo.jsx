@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 
 import Layout from "../componentes/Layout";
+import GaleriaProjeto from "../componentes/GaleriaProjeto";
 import NaoEncontrada from "./NaoEncontrada";
 
 import { acharProjeto } from "../dados/projetos";
@@ -27,15 +28,7 @@ function Jogo() {
 
       <article className="bq-largura bq-ficha">
         <div className="bq-ficha-topo">
-          {projeto.capa ? (
-            <img
-              className="bq-ficha-capa"
-              src={projeto.capa}
-              alt={projeto.titulo}
-            />
-          ) : (
-            <div className="am-capa-placeholder">Agreste Maker</div>
-          )}
+          <GaleriaProjeto key={projeto.slug} projeto={projeto} />
 
           <div>
             <h1 className="bq-ficha-titulo">{projeto.titulo}</h1>
@@ -75,7 +68,7 @@ function Jogo() {
           </ul>
         </section>
 
-        {projeto.autores.length > 0 && (
+        {projeto.autores?.length > 0 && (
           <section className="bq-bloco">
             <h2>Equipe responsável</h2>
 

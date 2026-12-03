@@ -67,7 +67,12 @@ export const PROJETOS = [
       "Wi-Fi",
     ],
 
-    capa: null,
+    capa: "/projetos/beeduino/capa.jpeg",
+    imagens: [
+      "/projetos/beeduino/foto-01.jpeg",
+      "/projetos/beeduino/foto-02.jpeg",
+      "/projetos/beeduino/foto-03.jpeg",
+    ],
 
     github:
       "https://github.com/gabrielBispoTolentino/ProjExtensao-UNEB-Abelhas",
@@ -97,7 +102,12 @@ export const PROJETOS = [
       "EEPROM",
     ],
 
-    capa: null,
+    capa: "/projetos/tomagoshi/capa.jpeg",
+    imagens: [
+      "/projetos/tomagoshi/foto-01.jpeg",
+      "/projetos/tomagoshi/foto-02.jpeg",
+      "/projetos/tomagoshi/foto-03.jpeg",
+    ],
 
     github: "https://github.com/NanSP/tomagoshi_ESP32",
 
@@ -125,7 +135,12 @@ export const PROJETOS = [
       "Gamificação",
     ],
 
-    capa: null,
+    capa: "/projetos/codetables/capa.jpeg",
+    imagens: [
+      "/projetos/codetables/foto-01.jpeg",
+      "/projetos/codetables/foto-02.jpeg",
+      "/projetos/codetables/foto-03.jpeg",
+    ],
 
     github: "https://github.com/neemo-o/codetables-medieval",
 
@@ -164,7 +179,12 @@ export const PROJETOS = [
       "Web Serial",
     ],
 
-    capa: null,
+    capa: "/projetos/esplay/capa.jpeg",
+    imagens: [
+      "/projetos/esplay/foto-01.jpeg",
+      "/projetos/esplay/foto-02.jpeg",
+      "/projetos/esplay/foto-03.jpeg",
+    ],
 
     github: "https://github.com/GustavoHVNMatos/ESPlay",
 
@@ -185,7 +205,12 @@ export const PROJETOS = [
 
     tecnologias: ["Robótica", "Prototipagem"],
 
-    capa: null,
+    capa: "/projetos/otto/capa.jpeg",
+    imagens: [
+      "/projetos/otto/foto-01.jpeg",
+      "/projetos/otto/foto-02.jpeg",
+      "/projetos/otto/foto-03.jpeg",
+    ],
 
     github: "https://github.com/jadson43/projeto_Otto",
 
