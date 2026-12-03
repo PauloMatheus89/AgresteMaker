@@ -5,7 +5,7 @@ name: Deploy React App to GitHub Pages
 # que o `npm run deploy` fazia na maquina de quem lembrasse de rodar.
 on:
   push:
-    branches: [ main ]
+    branches: [ adiciona-prjetos ]
   workflow_dispatch:
 
 # Necessario para o job conseguir escrever no branch gh-pages.
