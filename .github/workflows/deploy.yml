@@ -40,6 +40,12 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Build
+        run: npm run build
+
+      - name: Configure SPA fallback
+        run: cp dist/index.html dist/404.html
+
       - name: Verificar HTML gerado
         run: |
           echo "===== HTML GERADO ====="
