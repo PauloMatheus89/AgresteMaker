@@ -191,6 +191,42 @@ export const PROJETOS = [
 
     autores: [],
   },
+  {
+    slug: "robo-otto",
+    titulo: "Robô Otto Dançante",
+    subtitulo: "Robótica e cultura maker",
+    sinopse: "O Otto DIY é um robô open-source de fácil montagem, que utiliza servomotores e um microcontrolador (geralmente Arduino Nano) para executar movimentos como caminhar, girar, agachar e dançar. É ideal para projetos educacionais, makers e experimentos com robótica.",
+    descricao: "O Projeto Otto é uma iniciativa de robótica educacional baseada no modelo open-source Otto DIY, que utiliza Arduino Nano, servomotores e sensores para executar movimentos como caminhar, girar, agachar e dançar. Sua construção envolve eletrônica, programação, soldagem e impressão 3D, proporcionando uma experiência prática de prototipagem e aprendizagem na cultura maker.",
+    categorias: ["robotica"],
+    tecnologias: ["Robótica", "Prototipagem", "Eletrônica", "Impressão 3D"],
+    capa: null,
+    github: "https://github.com/Angela-Vidal/otto-robot",
+    autores: ["Alessandra Lemos", "Angela Vidal"]
+  },
+  {
+  slug: "meliponicultura3d",
+  titulo: "Meliponicultura com Impressão 3D",
+  subtitulo: "Tecnologia e fabricação digital aplicadas à criação de abelhas sem ferrão.",
+  sinopse: "Projeto de desenvolvimento de componentes funcionais para colmeias de abelhas sem ferrão, utilizando impressão 3D para otimizar o manejo, a alimentação, a ventilação e a proteção das colônias.",
+  descricao: "Este projeto visa aprimorar o manejo de colmeias de abelhas (em caixas de madeira padrão) através de componentes funcionais desenvolvidos para impressão 3D em PET-G.",
+  categorias: ["impressao-3d"],
+  tecnologias: ["Impressão 3D", "Prototipagem"],
+  capa: null,
+  github: "https://github.com/albierygs/manual-meliponario-abelhas-com-impressao-3D",
+  autores: ["Albiery Gonçalves", "Cauane Galdino", "Leoman Cássio", "Joedson Nascimento", "Yude Lima"]
+  }, 
+  {
+    slug: "robomotion",
+    titulo: "Robotmotion",
+    subtitulo: "Pet eletrônico interativo com animações e estados emocionais.",
+    sinopse: "Pet eletrônico baseado em ESP8266 que simula estados emocionais e interações por meio de animações e programação embarcada.",
+    descricao: "'Robomotion' é um pet eletrônico feito para experimentar animação, estados emocionais e interação humano–dispositivo usando um ESP8266. Tamagotchi é marca registrada da Bandai; este projeto é apenas educacional e não oficial.",
+    categorias: ["robotica", "eletronica"],
+    tecnologias: ["Robótica", "Prototipagem", "Eletrônica"],
+    capa: null,
+    github: "https://github.com/CaiqueSil/robotMotion",
+    autores: ["Leandro"]
+  }
 ];
 
 export function acharProjeto(slug) {
