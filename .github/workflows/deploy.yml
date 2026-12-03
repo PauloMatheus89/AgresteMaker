@@ -1,22 +1,19 @@
-name: Deploy React App to GitHub Pages
+name: Deploy Agreste Maker to GitHub Pages
 
-# O site e servido pelo branch gh-pages. Este workflow constroi o projeto e
-# publica o resultado la a cada push no main, fazendo automaticamente o mesmo
-# que o `npm run deploy` fazia na maquina de quem lembrasse de rodar.
 on:
   push:
-    branches: [ adiciona-prjetos ]
+    branches:
+      - adiciona-prjetos
   workflow_dispatch:
 
-# Necessario para o job conseguir escrever no branch gh-pages.
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
-# Se dois pushes acontecerem juntos, o segundo espera o primeiro terminar em vez
-# de publicar por cima pela metade.
 concurrency:
-  group: "deploy-gh-pages"
-  cancel-in-progress: false
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -26,22 +23,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: 20
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      # Gera dist/. O script postbuild do package.json cria o dist/404.html, e o
-      # public/CNAME entra no dist sozinho, preservando o dominio proprio.
-      - name: Build
+      - name: Build project
         run: npm run build
 
-      - name: Publish to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload build
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          path: ./dist
+
+      - name: Deploy
+        uses: actions/deploy-pages@v4
