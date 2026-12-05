@@ -1,15 +1,22 @@
+
 function caminhoPublico(caminho) {
-  if (!caminho || caminho === "null" || String(caminho).trim() === "") {
+  if (
+    !caminho ||
+    caminho === "null" ||
+    String(caminho).trim() === ""
+  ) {
     return null;
   }
 
   const valor = String(caminho).trim();
+
   if (/^(https?:|data:|blob:)/i.test(valor)) {
     return valor;
   }
 
   const base = import.meta.env.BASE_URL || "/";
   const baseLimpa = base.endsWith("/") ? base : `${base}/`;
+
   const caminhoLimpo = encodeURI(decodeURI(valor)).replace(/^\/+/, "");
   const baseSemBarra = baseLimpa.replace(/^\/+/, "");
 
@@ -22,6 +29,7 @@ function caminhoPublico(caminho) {
 
 function normalizarProjeto(projeto, turma) {
   const capaResolvida = caminhoPublico(projeto.capa);
+
   const imagensResolvidas = Array.isArray(projeto.imagens)
     ? projeto.imagens.map(caminhoPublico).filter(Boolean)
     : [];
@@ -40,6 +48,7 @@ export const TURMAS = [
     disciplina: "Projeto de Extensão 3",
     curso: "Engenharia de Software",
     periodo: "agosto a dezembro de 2026",
+
     projetos: [
       {
         slug: "robo-otto",
@@ -51,7 +60,12 @@ export const TURMAS = [
         descricao:
           "O Projeto Otto é uma iniciativa de robótica educacional baseada no modelo open-source Otto DIY, que utiliza Arduino Nano, servomotores e sensores para executar movimentos como caminhar, girar, agachar e dançar. Sua construção envolve eletrônica, programação, soldagem e impressão 3D, proporcionando uma experiência prática de prototipagem e aprendizagem na cultura maker.",
         chamada: "",
-        tecnologias: ["Robótica", "Prototipagem", "Eletrônica", "Impressão 3D"],
+        tecnologias: [
+          "Robótica",
+          "Prototipagem",
+          "Eletrônica",
+          "Impressão 3D",
+        ],
         capa: "/projetos/dance/Dance%20(1).jpeg",
         imagens: [
           "/projetos/dance/Dance%20(1).jpeg",
@@ -72,7 +86,12 @@ export const TURMAS = [
         video: "",
         dataCriacao: "2026-08",
         publicoAlvo: "Todas as Idades",
-        habilidades: ["Robótica", "Prototipagem", "Eletrônica", "Impressão 3D"],
+        habilidades: [
+          "Robótica",
+          "Prototipagem",
+          "Eletrônica",
+          "Impressão 3D",
+        ],
         caracteristicas: [
           {
             icone: "",
@@ -82,6 +101,7 @@ export const TURMAS = [
         ],
         autores: ["Alessandra Lemos", "Angela Vidal"],
       },
+
       {
         slug: "meliponicultura3d",
         categorias: ["impressao-3d"],
@@ -129,6 +149,7 @@ export const TURMAS = [
           "Yude Lima",
         ],
       },
+
       {
         slug: "robomotion",
         categorias: ["robotica", "eletronica"],
@@ -176,6 +197,7 @@ export const TURMAS = [
           "Natan da Conceição",
         ],
       },
+
       {
         slug: "box",
         categorias: ["impressao-3d", "eletronica"],
@@ -239,8 +261,14 @@ export const TURMAS = [
             descricao: "",
           },
         ],
-        autores: ["Luigi Mateus", "Bruno Bispo", "Renan Carvalho", "João Filipe"],
+        autores: [
+          "Luigi Mateus",
+          "Bruno Bispo",
+          "Renan Carvalho",
+          "João Filipe",
+        ],
       },
+
       {
         slug: "codetable",
         categorias: ["impressao-3d", "educacao"],
@@ -278,15 +306,22 @@ export const TURMAS = [
             descricao: "",
           },
         ],
-        autores: ["Paulo Matheus", "Pedro Paulo", "Maria Eduarda", "João Cleber"],
+        autores: [
+          "Paulo Matheus",
+          "Pedro Paulo",
+          "Maria Eduarda",
+          "João Cleber",
+        ],
       },
     ],
   },
+
   {
     semestre: "2026.1",
     disciplina: "Projeto de Extensão 2",
     curso: "Engenharia de Software",
     periodo: "agosto a dezembro de 2026",
+
     projetos: [
       {
         slug: "beeduino",
@@ -328,6 +363,7 @@ export const TURMAS = [
         ],
         autores: [],
       },
+
       {
         slug: "tomagoshi-esp32",
         categorias: ["robotica", "impressao-3d", "programacao", "eletronica"],
@@ -366,6 +402,7 @@ export const TURMAS = [
         ],
         autores: [],
       },
+
       {
         slug: "codetables-medieval",
         categorias: ["programacao", "educacao"],
@@ -408,6 +445,7 @@ export const TURMAS = [
           "Gustavo Ramon Ribeiro",
         ],
       },
+
       {
         slug: "esplay",
         categorias: ["eletronica", "programacao", "impressao-3d", "educacao"],
@@ -451,6 +489,7 @@ export const TURMAS = [
         ],
         autores: [],
       },
+
       {
         slug: "projeto-otto",
         categorias: ["robotica"],
@@ -487,7 +526,9 @@ export const TURMAS = [
 ];
 
 export const PROJETOS = TURMAS.flatMap((turma) =>
-  (turma.projetos || []).map((projeto) => normalizarProjeto(projeto, turma)),
+  (turma.projetos || []).map((projeto) =>
+    normalizarProjeto(projeto, turma),
+  ),
 );
 
 export const CATEGORIAS = [
@@ -548,18 +589,27 @@ export const acharJogo = acharProjeto;
 
 export function jogoDoDia(data = new Date()) {
   if (PROJETOS.length === 0) return null;
+
   const diaDoAno = Math.floor(
     (data - new Date(data.getFullYear(), 0, 0)) / 86400000,
   );
+
   const semente = data.getFullYear() * 372 + diaDoAno;
   const misturado = (semente * 2654435761) % 4294967296;
+
   return PROJETOS[misturado % PROJETOS.length];
 }
 
 export const acharTurma = (semestre) =>
   TURMAS.find((turma) => turma.semestre === semestre);
 
-export const ACENTOS = ["#3457a0", "#e1613f", "#2f7d6a", "#f2a93b", "#7a4fa3"];
+export const ACENTOS = [
+  "#3457a0",
+  "#e1613f",
+  "#2f7d6a",
+  "#f2a93b",
+  "#7a4fa3",
+];
 
 export const PUBLICOS = {
   "a-partir-4ano": "A partir do 4º ano do Ensino Fundamental",
@@ -584,6 +634,8 @@ export function formatarData(iso) {
     "novembro",
     "dezembro",
   ];
+
   const [ano, mes] = String(iso).split("-");
+
   return mes ? `${meses[Number(mes) - 1]} de ${ano}` : ano;
 }
