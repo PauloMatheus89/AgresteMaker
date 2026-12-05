@@ -4,6 +4,8 @@ import Icone from "./Icone";
 function Hero() {
   return (
     <section className="bq-hero">
+      <div className="bq-hero-arte" aria-hidden="true" />
+
       <div className="bq-largura bq-hero-interno">
         <div className="bq-hero-texto">
           <h1>
